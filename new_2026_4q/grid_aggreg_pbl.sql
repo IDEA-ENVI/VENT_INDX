@@ -129,7 +129,7 @@ begin
 
          -- rocni prumery a median
          for rec_tab3 in (
-            select distinct id_station,id_component,trunc(start_time,'year')+1/24 as start_time,add_months(trunc(start_time,'year'),12)+1/24 as end_time
+            select distinct id_station,id_component,trunc(start_time,'year') as start_time,add_months(trunc(start_time,'year'),12) as end_time
             from vix.grid_c_data_record
             where id_component = w_id_component            
             order by id_station
@@ -138,6 +138,10 @@ begin
             w_start_time := rec_tab3.start_time;
             w_end_time   := rec_tab3.end_time;
             w_min_values_1y := get_min_values(w_start_time,'YYYY');            
+
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_avg_1y_pbl;
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_med_1y_pbl;
+
             select avg(value), median(value) as median, count(*) into w_value, w_median, w_count
             from vix.grid_p_primary_data
             where id_station=rec_tab3.id_station
@@ -161,6 +165,6 @@ begin
 end grid_aggreg_pbl;
 /
 --}
-grant execute on grid_aggreg_pbl to grid_rw_role;
+grant execute on grid_aggreg_pbl to vix_rw_role;
 create or replace public synonym grid_aggreg_pbl for grid_aggreg_pbl;
 exit;

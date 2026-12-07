@@ -223,7 +223,7 @@ begin
                      and start_time>=w_start_time
                      and start_time< w_end_time
                      and id_value_type=w_id_value_type_data
-                     and value < class_limit_3;
+                     and value <= class_limit_3;
 
                      insert into vix.grid_s_secondary_data (id_station,id_component,start_time,id_aggreg_type,value)
                      values (rec_tab1.id_station,rec_tab1.id_component,rec_tab1.start_time,w_id_aggreg_type_ome_m1,100*w_count_1/w_count);
@@ -243,7 +243,7 @@ begin
 
          -- rocni prumery
          for rec_tab3 in (
-            select distinct id_station,id_component,trunc(start_time,'year')+1/24 as start_time,add_months(trunc(start_time,'year'),12)+1/24 as end_time
+            select distinct id_station,id_component,trunc(start_time,'year') as start_time,add_months(trunc(start_time,'year'),12) as end_time
             from vix.grid_c_data_record
             where id_component = w_id_component
             order by id_station
@@ -260,6 +260,13 @@ begin
             and start_time< rec_tab3.end_time
             and id_value_type=w_id_value_type_data
             and value is not null;
+
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_avg_1y;
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_ome_y1;
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_ome_y2;
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_ome_y3;
+            delete from vix.grid_s_secondary_data where id_station = rec_tab3.id_station and id_component = rec_tab3.id_component and start_time = rec_tab3.start_time and id_aggreg_type = w_id_aggreg_type_ome_y4;
+
             if w_count >= w_min_values_1y then
                insert into vix.grid_s_secondary_data (id_station,id_component,start_time,id_aggreg_type,value)
                values (rec_tab3.id_station,rec_tab3.id_component,rec_tab3.start_time,w_id_aggreg_type_avg_1y,w_value);
@@ -299,7 +306,7 @@ begin
                   and start_time>=w_start_time
                   and start_time< w_end_time
                   and id_value_type=w_id_value_type_data
-                  and value < class_limit_3;
+                  and value <= class_limit_3;
 
                   insert into vix.grid_s_secondary_data (id_station,id_component,start_time,id_aggreg_type,value)
                   values (rec_tab3.id_station,rec_tab3.id_component,rec_tab3.start_time,w_id_aggreg_type_ome_y1,100*w_count_1/w_count);
@@ -315,12 +322,11 @@ begin
             end if;
             commit;
          end loop;
---         delete from vix.grid_c_data_record where id_component = w_id_component;
       end;
 end grid_aggreg_vix;
 /
 --}
-grant execute on grid_aggreg_vix to grid_rw_role;
+grant execute on grid_aggreg_vix to vix_rw_role;
 create or replace public synonym grid_aggreg_vix for grid_aggreg_vix;
 --select to_char(current_date,'yyyy-mm-dd hh24:mi:ss') from dual;
 --execute grid_aggreg_vix(1);

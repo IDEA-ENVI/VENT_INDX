@@ -1,9 +1,9 @@
 
-SQL*Plus: Release 12.1.0.2.0 Production on Thu May 14 13:16:08 2026
+SQL*Plus: Release 12.1.0.2.0 Production on Thu Nov 12 14:01:18 2026
 
 Copyright (c) 1982, 2014, Oracle.  All rights reserved.
 
-Last Successful login time: Thu May 14 2026 13:14:33 +02:00
+Last Successful login time: Thu Nov 12 2026 14:01:14 +01:00
 
 Connected to:
 Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
@@ -14,17 +14,24 @@ SQL> select to_char(current_date,'yyyy-mm-dd hh24:mi:ss') from dual;
 
 TO_CHAR(CURRENT_DAT
 -------------------
-2026-05-14 13:16:09
+2026-11-12 14:01:21
 
-SQL> execute vix_aggreg(1);
+SQL> execute grid_aggreg(1);
+BEGIN grid_aggreg(1); END;
 
-PL/SQL procedure successfully completed.
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'GRID_AGGREG' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
 
 SQL> select to_char(current_date,'yyyy-mm-dd hh24:mi:ss') from dual;
 
 TO_CHAR(CURRENT_DAT
 -------------------
-2026-05-14 13:21:30
+2026-11-12 14:01:21
 
 SQL> exit;
 Disconnected from Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production

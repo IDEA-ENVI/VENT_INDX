@@ -1,0 +1,1 @@
+sqlplus vix/asd@pr-provoz @go.sql >   go.log

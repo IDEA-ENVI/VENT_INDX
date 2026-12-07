@@ -9,7 +9,7 @@ create table grid_c_value_type
 );
 alter table grid_c_value_type           add constraint pk_grid_c_value_type          primary key (id) ;
 create unique index indx_grid_c_value_type           on grid_c_value_type (fixed_id);
-grant select,insert,update,delete on grid_c_value_type to grid_rw_role;
+grant select,insert,update,delete on grid_c_value_type to vix_rw_role;
 
 drop table grid_c_class cascade constraint;
 create table grid_c_class
@@ -25,7 +25,7 @@ create table grid_c_class
 alter table grid_c_class                add constraint pk_grid_c_class           primary key (id) ;
 create unique index indx_grid_c_class_01         on grid_c_class (class);
 create unique index indx_grid_c_class_02         on grid_c_class (code);
-grant select,insert,update,delete on grid_c_class to grid_rw_role;
+grant select,insert,update,delete on grid_c_class to vix_rw_role;
 
 drop table grid_c_interval cascade constraint;
 create table grid_c_interval
@@ -35,7 +35,7 @@ create table grid_c_interval
    abbrev     nvarchar2(10) not null
 );
 alter table grid_c_interval             add constraint pk_grid_c_interval        primary key (id) ;
-grant select,insert,update,delete on grid_c_interval to grid_rw_role;
+grant select,insert,update,delete on grid_c_interval to vix_rw_role;
 
 
 drop table grid_c_aggreg_type cascade constraint;
@@ -55,7 +55,7 @@ alter table grid_c_aggreg_type          add constraint pk_grid_c_aggreg_type    
 create unique index indx_grid_c_aggreg_type          on grid_c_aggreg_type (fixed_id);
 alter table grid_c_aggreg_type add constraint fk_grid_c_aggreg_type_01  foreign key (id_interval) references grid_c_interval (id);
 alter table grid_c_aggreg_type add constraint fk_grid_c_aggreg_type_02  foreign key (id_grid_component) references grid_c_component (id);
-grant select,insert,update,delete on grid_c_aggreg_type to grid_rw_role;
+grant select,insert,update,delete on grid_c_aggreg_type to vix_rw_role;
 
 drop table grid_p_primary_data cascade constraint;
 create table grid_p_primary_data
@@ -91,7 +91,7 @@ create unique index UK_GRID_P_PRIMARY_01
   )
   online;
 
-grant select,insert,update,delete on grid_p_primary_data to grid_rw_role;
+grant select,insert,update,delete on grid_p_primary_data to vix_rw_role;
 
 
 drop table grid_s_secondary_data cascade constraint;
@@ -108,7 +108,7 @@ alter table grid_s_secondary_data add constraint fk_grid_s_secondary_data_01  fo
 alter table grid_s_secondary_data add constraint fk_grid_s_secondary_data_02  foreign key (id_component) references grid_c_component (id);
 alter table grid_s_secondary_data add constraint fk_grid_s_secondary_data_03  foreign key (id_aggreg_type) references grid_c_aggreg_type (id);
 
-grant select,insert,update,delete on grid_s_secondary_data to grid_rw_role;
+grant select,insert,update,delete on grid_s_secondary_data to vix_rw_role;
 
 drop table grid_c_data_record cascade constraint;
 create table grid_c_data_record
@@ -122,7 +122,7 @@ create table grid_c_data_record
 alter table grid_c_data_record          add constraint pk_grid_c_data_record     primary key (id) ;
 alter table grid_c_data_record add constraint FK_grid_c_data_record_01 foreign key (ID_COMPONENT) references GRID_C_COMPONENT (ID);
 alter table grid_c_data_record add constraint FK_grid_c_data_record_02 foreign key (ID_STATION) references GRID_C_STATION (ID);
-grant select,insert,update,delete on grid_c_data_record to grid_rw_role;
+grant select,insert,update,delete on grid_c_data_record to vix_rw_role;
 
 CREATE INDEX vix.ix_grid_c_data_record_01 ON vix.grid_c_data_record (id_station, id_component, start_time);
 CREATE INDEX vix.ix_grid_c_data_record_02 ON vix.grid_c_data_record (id_component);
@@ -139,7 +139,7 @@ create table grid_c_data_record_tmp
   end_time     DATE not null
 );
 alter table grid_c_data_record_tmp          add constraint pk_grid_c_data_record_tmp     primary key (id) ;
-grant select,insert,update,delete on grid_c_data_record_tmp to grid_rw_role;
+grant select,insert,update,delete on grid_c_data_record_tmp to vix_rw_role;
 
 
 

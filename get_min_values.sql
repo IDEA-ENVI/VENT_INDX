@@ -1,5 +1,5 @@
 --{
-create or replace function get_min_values(in_date IN char, in_interval IN VARCHAR2)
+create or replace function get_min_values(in_date IN date, in_interval IN VARCHAR2)
 return number 
 DETERMINISTIC
 is
